@@ -21,12 +21,3 @@ export interface User {
     zipcode: string;
   };
 }
-
-export interface UserState {
-  users: User[];
-  user: User | null;
-  loadingAll: boolean;
-  loadingSingle: boolean;
-  errorAll: string | null;
-  errorSingle: string | null;
-}

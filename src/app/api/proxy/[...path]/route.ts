@@ -1,4 +1,4 @@
-// src/app/api/proxy/[...path]/route.ts
+// @/app/api/proxy/[...path]/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import axios, { Method } from 'axios';
 import { CLIENT_API_URL } from '@/utils/constants';

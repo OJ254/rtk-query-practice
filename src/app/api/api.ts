@@ -1,4 +1,4 @@
-// @/api/api.ts
+// @/app/api/api.ts
 
 'use client';
 

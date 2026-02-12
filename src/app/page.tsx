@@ -1,8 +1,14 @@
+// @/app/page.tsx
+
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchUsers, fetchUserById } from '@/store/slices/userSlice';
+import {
+  useGetUsersQuery,
+  useGetSingleUserQuery,
+} from '@/services/jsonPlaceholderApi';
+import { setSelectedUserId } from '@/store/slices/userSlice';
+
 import {
   AllUsersList,
   SelectedUserCard,
@@ -13,18 +19,28 @@ import { Button } from '@mui/material';
 
 const Page = () => {
   const dispatch = useAppDispatch();
-  const [selectedUser, setSelectedUser] = useState<number | null>(null);
 
-  const { users, user, loadingAll, loadingSingle, errorAll, errorSingle } =
-    useAppSelector(state => state.user);
+  // Get UI state from Redux
+  const selectedUserId = useAppSelector(state => state.user.selectedUserId);
 
-  useEffect(() => {
-    dispatch(fetchUsers());
-  }, [dispatch]);
+  // Get data from RTK Query
+  const {
+    data: users,
+    isLoading: loadingAll,
+    error: errorAll,
+  } = useGetUsersQuery({});
+  const {
+    data: user,
+    isLoading: loadingSingle,
+    error: errorSingle,
+  } = useGetSingleUserQuery(selectedUserId, {
+    skip: !selectedUserId,
+  });
 
-  useEffect(() => {
-    if (selectedUser) dispatch(fetchUserById(selectedUser));
-  }, [dispatch, selectedUser]);
+  // Handle user selection
+  const handleSelectUser = (userId: number) => {
+    dispatch(setSelectedUserId(userId));
+  };
 
   return (
     <div className='body text-base-content min-h-screen'>
@@ -132,8 +148,14 @@ const Page = () => {
               <AllUsersList
                 users={users}
                 loading={loadingAll}
-                error={errorAll}
-                onSelect={setSelectedUser}
+                error={
+                  errorAll
+                    ? typeof errorAll === 'string'
+                      ? errorAll
+                      : 'An error occurred'
+                    : null
+                }
+                onSelect={handleSelectUser}
               />
             </div>
             <div className='primary-surface max-h-max w-full p-6 shadow-xl lg:w-1/2 xl:w-1/3'>
@@ -141,7 +163,13 @@ const Page = () => {
               <SelectedUserCard
                 user={user}
                 loading={loadingSingle}
-                error={errorSingle}
+                error={
+                  errorSingle
+                    ? typeof errorSingle === 'string'
+                      ? errorSingle
+                      : 'An error occurred'
+                    : null
+                }
               />
             </div>
           </div>

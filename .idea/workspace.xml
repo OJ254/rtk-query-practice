@@ -5,8 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="234b5076-fadc-4944-bd74-af03c1196ea5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/store/selectors/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/services/jsonPlaceholderApi.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/api/proxy/[...path]/route.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/api/proxy/[...path]/route.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/providers/ReduxProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/providers/ReduxProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/rootReducer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/rootReducer.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/slices/userSlice.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/slices/userSlice.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/store/store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/store/store.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/types/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/types/index.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,8 +26,16 @@
       <entry key="_//wsl.localhost/Ubuntu/home/japheth/next-starter" value="38nGXFYFNUvwCvT8VPPMAxoXQy7" />
     </persistenceIdMap>
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="56" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
   </component>
   <component name="PackageJsonUpdateNotifier">
     <dismissed value="$PROJECT_DIR$/package.json" />
@@ -38,6 +54,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -50,7 +67,7 @@
     "js.debugger.nextJs.config.created.client": "true",
     "js.debugger.nextJs.config.created.server": "true",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "//wsl.localhost/Ubuntu/home/japheth/redux-practice",
+    "last_opened_file_path": "//wsl.localhost/Ubuntu/home/japheth/rtk-query-practice",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -58,15 +75,16 @@
     "nodejs_interpreter_path": "wsl://Ubuntu@/home/japheth/.nvm/versions/node/v24.13.0/bin/node",
     "nodejs_package_manager_path": "npm",
     "npm.Next.js: server-side.executor": "Run",
-    "prettierjs.PrettierConfiguration.Package": "\\\\wsl.localhost\\Ubuntu\\home\\japheth\\redux-practice\\node_modules\\prettier",
+    "prettierjs.PrettierConfiguration.Package": "\\\\wsl.localhost\\Ubuntu\\home\\japheth\\rtk-query-practice\\node_modules\\prettier",
     "settings.editor.selected.configurable": "preferences.pluginManager",
     "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "\\\\wsl.localhost\\Ubuntu\\home\\japheth\\redux-practice\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "\\\\wsl.localhost\\Ubuntu\\home\\japheth\\rtk-query-practice\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="\\wsl.localhost\Ubuntu\home\japheth\rtk-query-practice" />
       <recent name="\\wsl.localhost\Ubuntu\home\japheth\next-starter\src\utils" />
       <recent name="\\wsl.localhost\Ubuntu\home\japheth\next-starter\src\assets\images" />
       <recent name="\\wsl.localhost\Ubuntu\home\japheth\next-starter\src\components\ui\feedback\spinner" />
@@ -114,22 +132,12 @@
       <workItem from="1769586478799" duration="1590000" />
       <workItem from="1769588125431" duration="24397000" />
       <workItem from="1769613663719" duration="16390000" />
+      <workItem from="1770883809260" duration="10553000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="javascript">
-          <url>file://$PROJECT_DIR$/src/store/slices/userSlice.tsx</url>
-          <line>118</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

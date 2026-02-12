@@ -1,8 +1,9 @@
-// store.ts
-'use client'; // Required for redux-persist in Next.js (browser-only APIs)
+// @/store/store.ts
+
+'use client';
 
 import { configureStore } from '@reduxjs/toolkit';
-import logger from 'redux-logger';
+import { setupListeners } from '@reduxjs/toolkit/query';
 import {
   persistStore,
   persistReducer,
@@ -13,45 +14,52 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-import storage from 'redux-persist/lib/storage'; // defaults to localStorage for web
-
-// Root reducer placeholder, to be replaced per project
+import storage from 'redux-persist/lib/storage';
+import { jsonPlaceholderApi } from '@/services/jsonPlaceholderApi';
 import rootReducer from './rootReducer';
 
-// Optional: for SSR-safe storage
-import { createNoopStorage } from '@/utils/noopStorage'; // create a small helper for server
-// Detect if running in the browser
+// SSR-safe storage
 const isBrowser = typeof window !== 'undefined';
 const safeStorage = isBrowser ? storage : createNoopStorage();
 
-// Persist configuration
+// Create noop storage for the server-side
+function createNoopStorage() {
+  return {
+    getItem(_key: string) {
+      return Promise.resolve(null);
+    },
+    setItem(_key: string, value: string) {
+      return Promise.resolve(value);
+    },
+    removeItem(_key: string) {
+      return Promise.resolve();
+    },
+  };
+}
+
+// Persist configuration - only persist theme
 const persistConfig = {
   key: 'root',
   storage: safeStorage,
-  whitelist: ['theme'], // Add slice names you want to persist per project
+  whitelist: ['theme'], // Only persist theme slice
+  blacklist: ['user'], // Don't persist user UI state
 };
 
-// Wrap root reducer with persistReducer
+// Wrap rootReducer with persistReducer
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// Configure store
 export const store = configureStore({
   reducer: persistedReducer,
-  middleware: getDefaultMiddleware => {
-    const middlewares = getDefaultMiddleware({
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    });
-
-    if (process.env.NODE_ENV === 'development') {
-      return middlewares.concat(logger);
-    }
-
-    return middlewares;
-  },
+    }).concat(jsonPlaceholderApi.middleware),
   devTools: process.env.NODE_ENV !== 'production',
 });
 
-// Persistor
+setupListeners(store.dispatch);
+
+// Persistor for Redux Persist
 export const persistor = persistStore(store);
